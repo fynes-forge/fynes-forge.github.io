@@ -15,6 +15,10 @@ const config = {
   trailingSlash: false,
 
   onBrokenLinks: "throw",
+  // CHANGED: top-level option works on every Docusaurus 3.x release.
+  // `markdown.hooks.onBrokenMarkdownLinks` only exists from 3.9, which is
+  // why your installed version rejected it.
+  onBrokenMarkdownLinks: "warn",
 
   stylesheets: [
     {
@@ -74,6 +78,17 @@ const config = {
         sidebarPath: "./sidebars.js",
       },
     ],
+    // ADDED: without this, /agents_101/intro doesn't exist and
+    // onBrokenLinks: "throw" fails the build on the navbar link.
+    [
+      "@docusaurus/plugin-content-docs",
+      {
+        id: "Agents-101",
+        path: "agents_101",
+        routeBasePath: "agents_101",
+        sidebarPath: "./sidebars.js",
+      },
+    ],
     [
       "@docusaurus/plugin-content-docs",
       {
@@ -86,7 +101,8 @@ const config = {
   ],
 
   themes: ["@docusaurus/theme-mermaid"],
-  markdown: { mermaid: true, hooks: { onBrokenMarkdownLinks: "warn" } },
+  // CHANGED: hooks removed (see onBrokenMarkdownLinks above)
+  markdown: { mermaid: true },
 
   presets: [
     [
@@ -204,6 +220,7 @@ const config = {
           position: "left",
           type: "dropdown",
           items: [
+            { label: "Agents 101", to: "/agents_101/intro" },
             { label: "SQL 101", to: "/docs/intro" },
             { label: "Git 101", to: "/git_101/intro" },
             { label: "Python 101", to: "/python_101/intro" },
@@ -259,6 +276,8 @@ const config = {
           title: "Tools & Guides",
           items: [
             { label: "SQL Query Optimiser", to: "/projects/sql-optimiser" },
+            // ADDED
+            { label: "Agents 101", to: "/agents_101/intro" },
             { label: "SQL 101", to: "/docs/intro" },
             { label: "Git 101", to: "/git_101/intro" },
             { label: "Python 101", to: "/python_101/intro" },
