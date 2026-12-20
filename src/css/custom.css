@@ -497,3 +497,31 @@ h2 {
 .pipeline-mobile__table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
 .pipeline-mobile__table th, .pipeline-mobile__table td { padding: 0.6rem 0.8rem; border: 1px solid var(--pipeline-panel-border); text-align: left; }
 .pipeline-mobile__badge { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 999px; font-size: 0.7rem; font-weight: 700; color: #ffffff; text-transform: uppercase; }
+
+
+/* Buttons don't inherit the page font by default, which made the dropdown
+   triggers look different from the plain links. */
+.navbar button {
+  font-family: inherit;
+}
+
+/* Wordmark: deep blue and pink on light surfaces, gold and lavender on dark.
+   Replaces the inline gradient that was the same in both modes. */
+.navbar .ff-wordmark {
+  font-family: 'Cinzel', serif;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  background-image: linear-gradient(90deg, #404E5C 0%, #D05786 50%, #404E5C 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+[data-theme='dark'] .navbar .ff-wordmark {
+  background-image: linear-gradient(90deg, #ECDA90 0%, #B7C3F3 50%, #ECDA90 100%);
+}
+
+/* Optional: darker inline code in light mode (about 5.6:1 on white instead of
+   about 3.4:1). #7A5A9C is my own darker take on your Deep Lavender. */
+.markdown code { color: #7A5A9C; }
+[data-theme='dark'] .markdown code { color: var(--ff-deep-lavender); }

@@ -41,9 +41,14 @@ web-dev:
 ai:
   label: AI
   permalink: /ai
-  description: Tag used for AI related posts, agents, LLMs, automation, etc.
+  description: Coding agents, loop engineering, skills and working with AI day to day.
 
 open-source:
-  label: Open Source 
+  label: Open Source
   permalink: /open-source
   description: Used for tagging blogs related to open source projects
+
+local-llm:
+  label: Local LLMs
+  permalink: /local-llm
+  description: Running models on your own machine with Ollama and friends, and what it really costs.

@@ -15,9 +15,8 @@ const config = {
   trailingSlash: false,
 
   onBrokenLinks: "throw",
-  // CHANGED: top-level option works on every Docusaurus 3.x release.
-  // `markdown.hooks.onBrokenMarkdownLinks` only exists from 3.9, which is
-  // why your installed version rejected it.
+  // Works on every 3.x release. After upgrading to 3.9+, move this to
+  // markdown.hooks.onBrokenMarkdownLinks to silence the deprecation warning.
   onBrokenMarkdownLinks: "warn",
 
   stylesheets: [
@@ -43,6 +42,14 @@ const config = {
           "@type": "Person",
           name: "Tom Fynes",
           url: "https://fynesforge.dev/career",
+          // Edit to taste: these are claims about you.
+          knowsAbout: [
+            "Data engineering",
+            "SQL",
+            "Python",
+            "AI agents",
+            "Local LLMs",
+          ],
           sameAs: [
             "https://github.com/fynes-forge",
             "https://www.linkedin.com/in/thomas-f-b00607163/",
@@ -78,8 +85,6 @@ const config = {
         sidebarPath: "./sidebars.js",
       },
     ],
-    // ADDED: without this, /agents_101/intro doesn't exist and
-    // onBrokenLinks: "throw" fails the build on the navbar link.
     [
       "@docusaurus/plugin-content-docs",
       {
@@ -101,7 +106,6 @@ const config = {
   ],
 
   themes: ["@docusaurus/theme-mermaid"],
-  // CHANGED: hooks removed (see onBrokenMarkdownLinks above)
   markdown: { mermaid: true },
 
   presets: [
@@ -140,7 +144,7 @@ const config = {
           showReadingTime: true,
           blogTitle: "The Forge Blog",
           blogDescription:
-            "Thoughts on data engineering, software, and the occasional rabbit hole — by Tom Fynes at Fynes Forge.",
+            "Thoughts on data engineering, AI agents, software, and the occasional rabbit hole — by Tom Fynes at Fynes Forge.",
           blogSidebarTitle: "Recent Posts",
           postsPerPage: 10,
           feedOptions: {
@@ -148,7 +152,7 @@ const config = {
             xslt: true,
             title: "The Forge Blog",
             description:
-              "Thoughts on data engineering, software, and the occasional rabbit hole.",
+              "Thoughts on data engineering, AI agents, software, and the occasional rabbit hole.",
             copyright: `Copyright © ${new Date().getFullYear()} Fynes Forge`,
           },
           onInlineTags: "warn",
@@ -175,12 +179,12 @@ const config = {
       {
         name: "description",
         content:
-          "Data engineering tools, SQL optimization utilities, and practical software engineering write-ups by Tom Fynes.",
+          "Data and AI engineering by Tom Fynes: practical courses on coding agents, loop engineering and portable skills, plus SQL, Python and data tools.",
       },
       {
         name: "keywords",
         content:
-          "data engineering, sql optimiser, python, git, software engineering, fynes forge",
+          "ai agents, loop engineering, agent skills, local llm, ollama, github copilot, data engineering, sql optimiser, python, git, fynes forge",
       },
       { property: "og:site_name", content: "Fynes Forge" },
       { property: "og:type", content: "website" },
@@ -194,29 +198,8 @@ const config = {
         srcDark: "img/forge-mark.svg",
       },
       items: [
-        // High-leverage interactive tool promoted to top-level
         {
-          to: "/projects/sql-optimiser",
-          label: "SQL Optimiser",
-          position: "left",
-        },
-        { to: "/blog", label: "Blog", position: "left" },
-        {
-          label: "Projects",
-          position: "left",
-          type: "dropdown",
-          items: [
-            { label: "SQL Query Optimiser", to: "/projects/sql-optimiser" },
-            { label: "Pipelines", to: "/pipelines" },
-            { label: "Dashboard", to: "/dashboard" },
-            {
-              label: "VS Code Theme",
-              href: "https://github.com/fynes-forge/forge-themes",
-            },
-          ],
-        },
-        {
-          label: "Guides",
+          label: "Courses",
           position: "left",
           type: "dropdown",
           items: [
@@ -226,6 +209,27 @@ const config = {
             { label: "Python 101", to: "/python_101/intro" },
           ],
         },
+        // Topic hub page, not a second menu of the same items
+        { to: "/ai", label: "AI", position: "left" },
+        {
+          label: "Projects",
+          position: "left",
+          type: "dropdown",
+          items: [
+            { label: "SQL Query Optimiser", to: "/projects/sql-optimiser" },
+            { label: "Pipelines", to: "/pipelines" },
+            { label: "Dashboard", to: "/dashboard" },
+            {
+              label: "Ollama Usage",
+              href: "https://github.com/fynes-forge/ollama-usage",
+            },
+            {
+              label: "VS Code Theme",
+              href: "https://github.com/fynes-forge/forge-themes",
+            },
+          ],
+        },
+        { to: "/blog", label: "Blog", position: "left" },
         {
           label: "Resources",
           position: "left",
@@ -273,14 +277,20 @@ const config = {
       style: "dark",
       links: [
         {
-          title: "Tools & Guides",
+          title: "Courses",
           items: [
-            { label: "SQL Query Optimiser", to: "/projects/sql-optimiser" },
-            // ADDED
             { label: "Agents 101", to: "/agents_101/intro" },
             { label: "SQL 101", to: "/docs/intro" },
             { label: "Git 101", to: "/git_101/intro" },
             { label: "Python 101", to: "/python_101/intro" },
+          ],
+        },
+        {
+          title: "Explore",
+          items: [
+            { label: "AI", to: "/ai" },
+            { label: "SQL Query Optimiser", to: "/projects/sql-optimiser" },
+            { label: "Blog", to: "/blog" },
           ],
         },
         {
