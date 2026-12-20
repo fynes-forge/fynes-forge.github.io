@@ -33,7 +33,7 @@ const FILTERS = [
 const workHistory = [
   {
     id: 1,
-    company: "Optum UK (formerly EMIS)",
+    company: "Enlivio Health (formerly EMIS/ Optum UK)",
     role: "Senior Data Engineer",
     period: "March 2024 – Present",
     badge: "Current Role",

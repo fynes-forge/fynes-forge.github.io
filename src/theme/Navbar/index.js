@@ -75,7 +75,7 @@ function NavItem({ item, hoveredId, setHoveredId }) {
   const isDropdown = item.type === "dropdown";
   const href = normalizeTo(item.to) || item.href || "#";
   const external = !!item.href && !item.to;
-  const active = !isDropdown && isActive(href, location.pathname);
+  const active = !isDropdown && !external && isActive(href, location.pathname);
 
   function openDropdown() {
     clearTimeout(closeTimer.current);
@@ -114,7 +114,11 @@ function NavItem({ item, hoveredId, setHoveredId }) {
             stroke="currentColor"
             strokeWidth={2.5}
           >
-            <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M19 9l-7 7-7-7"
+            />
           </svg>
         </button>
         <DropdownMenu items={item.items || []} isOpen={dropdownOpen} />
@@ -191,7 +195,8 @@ function MobileMenu({ isOpen, onClose, items }) {
             transition={{ type: "spring", stiffness: 320, damping: 32 }}
             className="fixed inset-0 z-50 flex flex-col"
             style={{
-              background: "linear-gradient(135deg, #1C2329 0%, #404E5C 60%, #2A343F 100%)",
+              background:
+                "linear-gradient(135deg, #1C2329 0%, #404E5C 60%, #2A343F 100%)",
             }}
           >
             {/* close button */}
@@ -282,19 +287,28 @@ function HamburgerIcon({ isOpen }) {
       strokeLinecap="round"
     >
       <motion.line
-        x1="3" y1="6" x2="19" y2="6"
+        x1="3"
+        y1="6"
+        x2="19"
+        y2="6"
         animate={isOpen ? { y: 5, rotate: 45 } : { y: 0, rotate: 0 }}
         style={{ originX: "11px", originY: "6px" }}
         transition={{ duration }}
       />
       <motion.line
-        x1="3" y1="11" x2="19" y2="11"
+        x1="3"
+        y1="11"
+        x2="19"
+        y2="11"
         animate={isOpen ? { opacity: 0, scaleX: 0 } : { opacity: 1, scaleX: 1 }}
         style={{ originX: "11px", originY: "11px" }}
         transition={{ duration }}
       />
       <motion.line
-        x1="3" y1="16" x2="19" y2="16"
+        x1="3"
+        y1="16"
+        x2="19"
+        y2="16"
         animate={isOpen ? { y: -5, rotate: -45 } : { y: 0, rotate: 0 }}
         style={{ originX: "11px", originY: "16px" }}
         transition={{ duration }}
@@ -328,7 +342,11 @@ function ColorModeToggle() {
           </svg>
         ) : (
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-            <path fillRule="evenodd" d="M9.528 1.718a.75.75 0 01.162.819A8.97 8.97 0 009 6a9 9 0 009 9 8.97 8.97 0 003.463-.69.75.75 0 01.981.98 10.503 10.503 0 01-9.694 6.46c-5.799 0-10.5-4.701-10.5-10.5 0-4.368 2.667-8.112 6.46-9.694a.75.75 0 01.818.162z" clipRule="evenodd" />
+            <path
+              fillRule="evenodd"
+              d="M9.528 1.718a.75.75 0 01.162.819A8.97 8.97 0 009 6a9 9 0 009 9 8.97 8.97 0 003.463-.69.75.75 0 01.981.98 10.503 10.503 0 01-9.694 6.46c-5.799 0-10.5-4.701-10.5-10.5 0-4.368 2.667-8.112 6.46-9.694a.75.75 0 01.818.162z"
+              clipRule="evenodd"
+            />
           </svg>
         )}
       </motion.div>
@@ -349,18 +367,20 @@ export default function Navbar() {
   const blurAmount = useTransform(scrollY, [0, 60], [8, 20]);
   const blurStyle = useMotionTemplate`blur(${blurAmount}px)`;
 
-  const items = (navbar?.items || []).filter((i) => i.position !== "right");
+  const allItems = navbar?.items || [];
+  const leftItems = allItems.filter((i) => i.position !== "right");
+  // Items with `position: "right"` (e.g. GitHub) used to be dropped. They have
+  // no label in the config, so fall back to a readable one.
+  const rightItems = allItems
+    .filter((i) => i.position === "right")
+    .map((i) => ({ ...i, label: i.label || "GitHub" }));
 
   const closeMenu = useCallback(() => setMobileOpen(false), []);
 
   return (
     <>
       <motion.nav
-        style={
-          prefersReducedMotion
-            ? {}
-            : { height: navHeight }
-        }
+        style={prefersReducedMotion ? {} : { height: navHeight }}
         className="navbar fixed top-0 left-0 right-0 z-30 border-b border-[#DD7596]/20"
         aria-label="Main navigation"
       >
@@ -371,31 +391,18 @@ export default function Navbar() {
         />
 
         <div className="relative h-full max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between">
-          {/* Logo */}
+          {/* Logo: colours live in custom.css (.ff-wordmark) so they can follow the theme */}
           <Link
             to="/"
             className="no-underline flex items-center gap-2 flex-shrink-0"
             aria-label="Fynes Forge home"
           >
-            <span
-              className="text-xl font-extrabold tracking-tight"
-              style={{
-    background: "linear-gradient(90deg, #ECDA90 0%, #B7C3F3 50%, #ECDA90 100%)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-                backgroundClip: "text",
-                fontFamily: "'Cinzel', serif",
-                fontWeight: 900,
-                letterSpacing: "0.18em",
-              }}
-            >
-              FYNES FORGE
-            </span>
+            <span className="ff-wordmark text-xl">FYNES FORGE</span>
           </Link>
 
           {/* Desktop nav */}
           <div className="hidden lg:flex items-center gap-1">
-            {items.map((item, i) => (
+            {[...leftItems, ...rightItems].map((item, i) => (
               <NavItem
                 key={i}
                 item={item}
@@ -428,7 +435,7 @@ export default function Navbar() {
       <MobileMenu
         isOpen={mobileOpen}
         onClose={closeMenu}
-        items={items}
+        items={[...leftItems, ...rightItems]}
       />
     </>
   );

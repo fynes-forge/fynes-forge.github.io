@@ -1,9 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import {
-  StaggerContainer,
-  StaggerItem,
-} from "@site/src/components/animations";
+import { StaggerContainer, StaggerItem } from "@site/src/components/animations";
 
 const techCards = [
   {
@@ -51,8 +48,8 @@ export default function AboutMe() {
             Hi, I'm <span className="font-semibold">Tom</span> — a passionate
             Software Engineer currently working as a{" "}
             <span className="font-semibold">Senior Data Engineer</span> at{" "}
-            <span className="font-semibold">Optum UK</span> (formerly EMIS)
-            within their Data &amp; Analytics department.
+            <span className="font-semibold">Enlivio Health</span> (formerly
+            EMIS) within their Data &amp; Analytics department.
           </p>
 
           <p className="text-lg">
@@ -66,20 +63,22 @@ export default function AboutMe() {
           </p>
 
           <p className="text-lg">
-            To bridge the gap between experimental tinkering and production-ready code, 
-            I group my public tools and educational resources under{" "}
-            <a 
-              href="https://github.com/fynes-forge" 
-              target="_blank" 
-              rel="noopener noreferrer" 
+            To bridge the gap between experimental tinkering and
+            production-ready code, I group my public tools and educational
+            resources under{" "}
+            <a
+              href="https://github.com/fynes-forge"
+              target="_blank"
+              rel="noopener noreferrer"
               className="font-semibold hover:underline"
               style={{ color: "#DD7596" }}
             >
               Fynes Forge
             </a>{" "}
-            — an open-source organization built with a scalability-first mindset (
-            <a 
-              href="/blog/why-i-created-fynes-forge" 
+            — an open-source organization built with a scalability-first mindset
+            (
+            <a
+              href="/blog/why-i-created-fynes-forge"
               className="hover:underline italic text-sm"
               style={{ color: "#B7C3F3" }}
             >
@@ -89,14 +88,17 @@ export default function AboutMe() {
           </p>
 
           <p className="text-lg">
-            Outside of work, you'll find me adding to the Forge, learning new tech, 
-            and probably obsessing over a new productivity tool. 😅
+            Outside of work, you'll find me adding to the Forge, learning new
+            tech, and probably obsessing over a new productivity tool. 😅
           </p>
         </div>
       </div>
 
       {/* ── Tech snapshot grid ────────────────────────────────────── */}
-      <h3 className="text-xl font-semibold mb-6 text-center" style={{ color: "#DD7596" }}>
+      <h3
+        className="text-xl font-semibold mb-6 text-center"
+        style={{ color: "#DD7596" }}
+      >
         🛠️ Tech Snapshot
       </h3>
 

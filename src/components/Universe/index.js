@@ -75,7 +75,7 @@ const milestones = [
     x: 820,
     y: 68,
     role: "Senior Data Engineer",
-    company: "Optum UK",
+    company: "Enlivio Health",
     period: "March 2024 – Present",
     isCurrent: true,
     r: 13,
